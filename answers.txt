@@ -1,0 +1,285 @@
+Assignment Answers
+
+1. Code Examples and Their Explanations
+
+A. Process Creation (process_creation.c)
+
+This program shows how to create a new process using the fork() function.
+
+- stdio.h is used for printing messages using printf().
+- unistd.h is used for functions like fork() and getpid().
+- fork() creates a new process called the child process.
+- If fork() returns 0, it means the code is running in the child process.
+- If fork() returns a positive number, it means the code is running in the parent process.
+- If fork() returns a negative number, the process creation has failed.
+- getpid() gets the ID of the current process.
+
+When I ran the program, the output was:
+
+This is the parent process. PID: 1494
+This is the child process. PID: 1495
+
+The parent process had PID 1494, and the child process had PID 1495.
+
+B. Linking Two Files (file1.c and file2.c)
+
+This example shows how two C files can work together in one program.
+
+File 1: file1.c
+
+This file contains the hello() function.
+
+It includes stdio.h to use printf(), and the hello() function prints a message when it is called.
+
+File 2: file2.c
+
+This file contains the main() function.
+
+It declares hello() using a function prototype, then calls the function.
+
+The function is defined in file1.c, so both files need to be compiled and linked together.
+
+The command used is:
+
+gcc file1.c file2.c -o output_program
+
+When I first ran the program, the output was:
+
+Hello from file1!
+
+After modifying the hello() function in file1.c, I changed the printed message to:
+
+Nada
+
+The output became:
+
+Nada
+
+After changing the message again, the program printed:
+
+Hello from file1!
+
+This shows that when file1.c is modified and the program is recompiled, the output changes according to the new function definition.
+
+C. Simple Program (simple_program.c)
+
+This is a simple C program that prints a message on the screen.
+
+It includes stdio.h to use printf().
+
+The main() function prints:
+
+"This is a simple program."
+
+Then it returns 0, which means the program finished successfully.
+
+To compile it:
+
+gcc simple_program.c -o simple_program
+
+To run it:
+
+./simple_program
+
+The output was:
+
+This is a simple program.
+
+To check the shared libraries used by the program, I used:
+
+ldd simple_program
+
+The output showed:
+
+linux-vdso.so.1
+libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6
+/lib64/ld-linux-x86-64.so.2
+
+These are the shared libraries displayed by ldd on my Linux environment.
+
+2. What Is the Job of the Linker?
+
+The Linker combines different object files and connects the functions and variables used between them.
+
+For example, file2.c calls the hello() function, but this function is written in file1.c.
+
+The Linker connects the function call with its definition and produces one executable file.
+
+In this example, I used:
+
+gcc file1.c file2.c -o output_program
+
+After changing the message inside file1.c and compiling the files again, the program displayed the updated message.
+
+3. What Is the Job of the Loader?
+
+The Loader is responsible for loading the executable program into memory so the operating system can run it.
+
+Its main jobs are:
+
+- Loading the program into memory.
+- Preparing the program to run.
+- Setting up the required memory space.
+- Loading the required shared libraries when needed.
+- Starting program execution.
+
+I used the following command to check the shared libraries:
+
+ldd simple_program
+
+The output showed:
+
+linux-vdso.so.1
+libc.so.6
+/lib64/ld-linux-x86-64.so.2
+
+This helped me identify the shared libraries required by the program.
+
+4. Process Management Commands
+
+A. Starting a Process in the Background
+
+Command:
+
+sleep 300 &
+
+This command starts a sleep process in the background.
+
+When I ran it, the terminal displayed:
+
+[1] 1503
+
+Later, I started another sleep process, and the terminal displayed:
+
+[1] 1660
+
+The number 1660 was the PID of the second sleep process.
+
+B. Listing Background Processes
+
+Command:
+
+jobs
+
+The output was:
+
+[1] + running sleep 300
+
+This showed that the sleep process was running in the background.
+
+C. Finding a Process ID
+
+Command:
+
+ps aux | grep sleep
+
+The command displayed the running sleep process.
+
+For example, one of the results was:
+
+labex 1660 0.0 0.0 2792 1744 pts/6 SN 00:51 0:00 sleep 300
+
+The PID was 1660.
+
+D. Stopping a Process
+
+Command:
+
+kill <PID>
+
+I used:
+
+kill 1503
+
+The terminal displayed:
+
+[1] + 1503 terminated sleep 300
+
+I also used:
+
+kill 1660
+
+The terminal displayed:
+
+[1] + 1660 terminated sleep 300
+
+After that, I checked the processes again using ps aux | grep sleep.
+
+E. Pausing and Resuming a Process
+
+To pause a process, I used:
+
+kill -STOP 1660
+
+The terminal displayed:
+
+[1] + 1660 suspended (signal) sleep 300
+
+Then I checked the process using:
+
+ps aux | grep sleep
+
+The process status appeared as:
+
+TN
+
+This showed that the process was stopped.
+
+To resume the process, I used:
+
+kill -CONT 1660
+
+After checking again, the process status appeared as:
+
+SN
+
+This showed that the process had resumed running.
+
+5. Compiling and Running the Programs
+
+I used GCC to compile the programs.
+
+Process creation:
+
+gcc process_creation.c -o process_creation
+
+Linker example:
+
+gcc file1.c file2.c -o output_program
+
+Simple program:
+
+gcc simple_program.c -o simple_program
+
+Then I ran the programs using:
+
+./process_creation
+
+./output_program
+
+./simple_program
+
+The process creation program displayed:
+
+This is the parent process. PID: 1494
+This is the child process. PID: 1495
+
+The output_program displayed different messages after modifying file1.c, including:
+
+Hello from file1!
+
+and:
+
+Nada
+
+The simple_program displayed:
+
+This is a simple program.
+
+6. Conclusion
+
+In this assignment, I worked with different C programs and Linux commands.
+
+I learned how to create processes using fork(), manage background processes, and use commands like jobs, ps, and kill.
+
+I also learned how the Linker connects multiple source files and how the Loader loads programs and their required libraries for execution.
